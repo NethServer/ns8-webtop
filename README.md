@@ -129,6 +129,48 @@ You can enter the phonebook container using:
 podman run -ti --rm --env-file=./phonebook.env --pod=webtop --replace --name=phonebook-dev ${WEBTOP_PHONEBOOK_IMAGE} /bin/sh
 ```
 
+## Migration from NS7: invalid UTF-8 in the database
+
+On NS7 the `webtop5` database uses the `SQL_ASCII` encoding, which accepts any byte.
+The NS8 database is `UTF8`, so a single invalid UTF-8 byte makes the restore fail during the migration Finish step:
+
+```
+ERROR:  invalid byte sequence for encoding "UTF8": 0xc2 0x09
+CONTEXT:  COPY events, line 415
+```
+
+WebTop itself always writes valid UTF-8.
+Bad bytes can come from data imported with `/usr/share/webtop/doc/pst2webtop_cal.php`:
+it truncates `title` and `location` to 99 bytes and `description` to 1023 bytes,
+and the cut can split a multibyte character such as `°` or `é`.
+See [NethServer/dev#8400](https://github.com/NethServer/dev/issues/8400).
+
+Before running Finish, list the tables with invalid rows on NS7:
+
+```
+for t in $(runuser -u postgres -- psql webtop5 -Atc "SELECT quote_ident(schemaname)||'.'||quote_ident(tablename) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema')"); do
+  n=$(runuser -u postgres -- psql webtop5 -c "COPY $t TO STDOUT" | LC_ALL=en_US.UTF-8 grep -caxv '.*')
+  [ "$n" -gt 0 ] && echo "$t: $n invalid rows"
+done; echo "done"
+```
+
+Print the primary key of each invalid row of a table, for example `calendar.events`:
+
+```
+runuser -u postgres -- psql webtop5 -c "COPY calendar.events TO STDOUT" | LC_ALL=en_US.UTF-8 grep -axv '.*' | cut -f1
+```
+
+The original character cannot be guessed, so fix each row by hand with an `UPDATE`.
+For example, to remove a dangling `0xc2` at the end of a title:
+
+```
+runuser -u postgres -- psql webtop5 -c "UPDATE calendar.events SET title = rtrim(title, E'\\xc2') WHERE event_id = <id>;"
+```
+
+Do not convert the database with `pg_dump --encoding=LATIN1`: valid accented characters would be encoded twice.
+
+If Finish already failed, abort the migration and start it again after the fix.
+
 ## Uninstall
 
 To uninstall the instance:
