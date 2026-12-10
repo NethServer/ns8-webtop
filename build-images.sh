@@ -206,7 +206,8 @@ if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-webt
 fi
 
 echo "Build static UI files with node..."
-buildah run --env="NODE_OPTIONS=--openssl-legacy-provider" nodebuilder-webtop sh -c "cd /usr/src/ui && yarn install && yarn build"
+# vue-cli embeds VUE_APP_* variables in the bundle, the About page reads it
+buildah run --env="NODE_OPTIONS=--openssl-legacy-provider" --env="VUE_APP_WEBTOP_VERSION=${webtop_version#wt-}" nodebuilder-webtop sh -c "cd /usr/src/ui && yarn install && yarn build"
 
 # Add imageroot directory to the container image
 buildah add "${container}" imageroot /imageroot
