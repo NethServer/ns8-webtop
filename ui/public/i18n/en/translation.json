@@ -6,17 +6,15 @@
     },
     "status": {
         "title": "Status",
-        "app_instance": "App instance",
-        "services": "Service | Services",
-        "app_images": "App image | App images",
-        "app_volumes": "App volume | App volumes",
         "installation_node": "Installation node",
-        "node": "Node",
         "name": "Name",
         "size": "Size",
         "created": "Created",
         "mount": "Mount",
         "no_services": "No services",
+        "failed_services": "Failed services",
+        "all_services_running": "All services are running",
+        "webtop_web_ui": "WebTop web interface",
         "no_images": "No images",
         "no_volumes": "No volumes"
     },
@@ -97,6 +95,7 @@
     "error": {
         "error": "Error",
         "generic_error": "Something went wrong",
+        "cannot_retrieve_configuration": "Cannot retrieve configuration",
         "validation_error": "Validation error",
         "network_error": "Network error",
         "network_timeout": "Network timeout",
