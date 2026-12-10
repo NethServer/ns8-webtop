@@ -1,3 +1,7 @@
+<!--
+  Copyright (C) 2023 Nethesis S.r.l.
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
 <template>
   <cv-grid fullWidth>
     <cv-row>
@@ -60,7 +64,16 @@
             </div>
             <div class="key-value-setting">
               <span class="label">{{ core.$t("common.version") }}</span>
-              <span class="value">{{ version }}</span>
+              <span class="value">
+                <cv-skeleton-text
+                  v-if="loading.version"
+                  class="version-skeleton"
+                ></cv-skeleton-text>
+                <span v-else>
+                  {{ version || "-" }}
+                  <span v-if="webtopVersion">(WebTop {{ webtopVersion }})</span>
+                </span>
+              </span>
             </div>
             <div class="key-value-setting">
               <span class="label">{{
@@ -170,7 +183,8 @@ export default {
       },
       urlCheckInterval: null,
       app: null,
-      version: "-",
+      version: "",
+      webtopVersion: process.env.VUE_APP_WEBTOP_VERSION,
       error: {
         moduleInfo: "",
         version: "",
@@ -262,7 +276,7 @@ export default {
         }
       }
       const app = apps.find((el) => el.id == this.instanceName);
-      this.version = app.version;
+      this.version = app ? app.version : "";
       this.loading.version = false;
     },
   },
@@ -314,5 +328,21 @@ section {
 
 .email {
   margin-left: $spacing-02;
+}
+
+.version-skeleton {
+  display: inline-flex;
+  width: 3rem !important;
+  position: relative;
+  top: 1px;
+}
+</style>
+
+<style lang="scss">
+@import "../styles/carbon-utils";
+
+.version-skeleton .bx--skeleton__text {
+  margin-bottom: 0;
+  height: 12px;
 }
 </style>
