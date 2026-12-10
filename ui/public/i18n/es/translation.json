@@ -68,7 +68,8 @@
         "choose_min_webapp_memory_MB": "Debe ser inferior a la memoria máxima",
         "cannot_retrieve_UI_options": "No se pueden recuperar los valores predeterminados",
         "network_error": "Error en la red",
-        "validation_error": "Error en la validación"
+        "validation_error": "Error en la validación",
+        "cannot_retrieve_configuration": "Cannot retrieve configuration"
     },
     "common": {
         "required": "Obligatorio",
@@ -80,16 +81,14 @@
         "size": "Tamaño",
         "name": "Nombre",
         "no_images": "Sin imágenes",
-        "app_volumes": "Volumen de la aplicación | Volúmenes de las aplicaciones",
-        "services": "Servicio | Servicios",
-        "app_images": "Imagen de la aplicación| Imágenes de las aplicaciones",
         "no_services": "Sin servicios",
-        "app_instance": "Instancia de la aplicación",
         "mount": "Montar",
         "title": "Estado",
         "installation_node": "Nodo de la instalación",
-        "node": "Nodo",
-        "no_volumes": "Sin volúmenes"
+        "no_volumes": "Sin volúmenes",
+        "failed_services": "Failed services",
+        "all_services_running": "All services are running",
+        "webtop_web_ui": "WebTop web interface"
     },
     "about": {
         "title": "Acerca de"

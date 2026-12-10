@@ -5,20 +5,18 @@
         "processing": "Processing..."
     },
     "status": {
-        "app_volumes": "App volume | App volumes",
-        "services": "Service | Services",
-        "app_images": "App image | App images",
         "created": "Created",
         "size": "Size",
         "name": "Name",
         "no_images": "No images",
         "no_services": "No services",
-        "app_instance": "App instance",
         "mount": "Mount",
         "title": "Status",
         "installation_node": "Installation node",
-        "node": "Node",
-        "no_volumes": "No volumes"
+        "no_volumes": "No volumes",
+        "failed_services": "Failed services",
+        "all_services_running": "All services are running",
+        "webtop_web_ui": "WebTop web interface"
     },
     "settings": {
         "LOG_ERROR": "ERROR",
@@ -89,7 +87,8 @@
         "choose_min_webapp_memory_MB": "Must be less than maximum memory",
         "cannot_retrieve_UI_options": "Cannot retrieve defaults",
         "network_error": "Network error",
-        "validation_error": "Validation error"
+        "validation_error": "Validation error",
+        "cannot_retrieve_configuration": "Cannot retrieve configuration"
     },
     "action": {
         "list-backup-repositories": "List backup repositories",
