@@ -5,20 +5,18 @@
         "processing": "Verwerken..."
     },
     "status": {
-        "services": "Dienst | Diensten",
         "created": "Gemaakt",
         "size": "Grootte",
         "name": "Naam",
         "no_images": "Geen images",
-        "app_volumes": "App volume | App volumen",
-        "app_images": "App kopie | App kopieën",
         "no_services": "Geen services",
         "mount": "Koppelen",
         "installation_node": "Installatie node",
-        "app_instance": "App-instantie",
         "title": "Status",
-        "node": "Node",
-        "no_volumes": "Geen volumes"
+        "no_volumes": "Geen volumes",
+        "failed_services": "Failed services",
+        "all_services_running": "All services are running",
+        "webtop_web_ui": "WebTop web interface"
     },
     "settings": {
         "save": "Opslaan",
@@ -106,6 +104,7 @@
         "choose_min_webapp_memory_MB": "Moet kleiner zijn dan het maximale geheugen",
         "cannot_retrieve_UI_options": "Standaardwaarden kunnen niet worden opgehaald",
         "network_error": "Netwerkfout",
-        "validation_error": "Validatiefout"
+        "validation_error": "Validatiefout",
+        "cannot_retrieve_configuration": "Cannot retrieve configuration"
     }
 }

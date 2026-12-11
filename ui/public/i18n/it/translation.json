@@ -5,20 +5,18 @@
         "processing": "Elaborazione in corso…"
     },
     "status": {
-        "node": "Nodo",
         "created": "Creato",
         "mount": "Percorso di mount",
         "no_services": "Nessun servizio",
-        "app_volumes": "Volume app|Volumi app",
         "no_volumes": "Nessun volume",
-        "services": "Servizio | Servizi",
         "size": "Dimensione",
         "no_images": "Nessuna immagine",
         "installation_node": "Nodo di installazione",
-        "app_images": "Immagine app|Immagini app",
-        "app_instance": "Istanza app",
         "name": "Nome",
-        "title": "Stato"
+        "title": "Stato",
+        "failed_services": "Failed services",
+        "all_services_running": "All services are running",
+        "webtop_web_ui": "WebTop web interface"
     },
     "settings": {
         "select_locale": "Localizzazione predefinita",
@@ -100,7 +98,8 @@
         "cannot_retrieve_module_info": "Impossibile recuperare info modulo",
         "network_error": "Errore di rete",
         "cannot_retrieve_installed_modules": "Impossibile elencare moduli installati",
-        "network_timeout": "Timeout di rete"
+        "network_timeout": "Timeout di rete",
+        "cannot_retrieve_configuration": "Cannot retrieve configuration"
     },
     "about": {
         "title": "Informazioni"

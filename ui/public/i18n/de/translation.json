@@ -10,15 +10,13 @@
         "name": "Name",
         "no_images": "keine Abbilder",
         "no_services": "Keine Dienste",
-        "app_volumes": "App Volumen | App Volumen",
-        "services": "Dienst | Dienste",
-        "app_images": "App Abbild | App Abbilder",
-        "app_instance": "App Instanz",
         "mount": "Mount",
         "title": "Status",
         "installation_node": "Knoten der Installation",
-        "node": "Knoten",
-        "no_volumes": "Keine Volumen"
+        "no_volumes": "Keine Volumen",
+        "failed_services": "Failed services",
+        "all_services_running": "All services are running",
+        "webtop_web_ui": "WebTop web interface"
     },
     "settings": {
         "LOCALE_it_IT": "Italienisch",
@@ -89,7 +87,8 @@
         "choose_min_webapp_memory_MB": "Muss weniger als maximaler Arbeitsspeicher sein",
         "cannot_retrieve_UI_options": "Standardwerte können nicht abgerufen werden",
         "network_error": "Netzwerk-Fehler",
-        "validation_error": "Fehler bei der Validierung"
+        "validation_error": "Fehler bei der Validierung",
+        "cannot_retrieve_configuration": "Cannot retrieve configuration"
     },
     "about": {
         "title": "Über"

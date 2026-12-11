@@ -79,7 +79,8 @@
         "choose_min_webapp_memory_MB": "அதிகபட்ச நினைவகத்தை விட குறைவாக இருக்க வேண்டும்",
         "cannot_retrieve_UI_options": "இயல்புநிலைகளை மீட்டெடுக்க முடியாது",
         "network_error": "பிணையப் பிழை",
-        "validation_error": "சரிபார்ப்பு பிழை"
+        "validation_error": "சரிபார்ப்பு பிழை",
+        "cannot_retrieve_configuration": "Cannot retrieve configuration"
     },
     "common": {
         "required": "தேவை",
@@ -91,16 +92,14 @@
         "size": "அளவு",
         "name": "பெயர்",
         "no_images": "படங்கள் இல்லை",
-        "app_volumes": "பயன்பாட்டு தொகுதி | பயன்பாட்டு தொகுதிகள்",
-        "services": "சேவை | சேவைகள்",
-        "app_images": "பயன்பாட்டு படம் | பயன்பாட்டு படங்கள்",
         "no_services": "சேவைகள் இல்லை",
-        "app_instance": "பயன்பாட்டு நிகழ்வு",
         "mount": "ஏற்று",
         "title": "நிலை",
         "installation_node": "நிறுவல் முனை",
-        "node": "கணு",
-        "no_volumes": "தொகுதிகள் இல்லை"
+        "no_volumes": "தொகுதிகள் இல்லை",
+        "failed_services": "Failed services",
+        "all_services_running": "All services are running",
+        "webtop_web_ui": "WebTop web interface"
     },
     "about": {
         "title": "பற்றி"
