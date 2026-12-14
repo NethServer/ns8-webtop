@@ -14,9 +14,9 @@
         "installation_node": "Nodo di installazione",
         "name": "Nome",
         "title": "Stato",
-        "failed_services": "Failed services",
+        "failed_services": "Servizi falliti",
         "all_services_running": "All services are running",
-        "webtop_web_ui": "WebTop web interface"
+        "webtop_web_ui": "WebTop interfaccia web"
     },
     "settings": {
         "select_locale": "Localizzazione predefinita",
