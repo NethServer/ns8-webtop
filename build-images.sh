@@ -72,11 +72,7 @@ tar -C "${pecbridge_tmp_dir}" -x -v -z -f pecbridge-*.tar.gz
 
 #Create webtop-webapp container
 reponame="webtop-webapp"
-container=$(buildah from docker.io/library/tomcat:11.0.27-jre25)
-# Temporary mitigation for CVE-2026-114938 (C2 Base64 decoder heap overflow):
-# image-wide so it reaches every JVM started from this image (Tomcat, pecbridge,
-# helper java calls). Remove once the base image ships a Java newer than 25.0.5.
-buildah config --env JAVA_TOOL_OPTIONS=-XX:-UseBASE64Intrinsics ${container}
+container=$(buildah from docker.io/library/tomcat:11.0.30-jre25)
 # The JRE 21+ images no longer ship curl: the z-push-admin wrapper behind the
 # Devices panel needs it to reach zfaker
 buildah run ${container} sh -c "apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*"
