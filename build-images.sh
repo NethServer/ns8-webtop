@@ -207,7 +207,7 @@ fi
 
 echo "Build static UI files with node..."
 # vue-cli embeds VUE_APP_* variables in the bundle, the About page reads it
-buildah run --env="NODE_OPTIONS=--openssl-legacy-provider" --env="VUE_APP_WEBTOP_VERSION=${webtop_version#wt-}" nodebuilder-webtop sh -c "cd /usr/src/ui && yarn install && yarn build"
+buildah run --env="NODE_OPTIONS=--openssl-legacy-provider" --env="VUE_APP_WEBTOP_VERSION=${webtop_version#wt-}" nodebuilder-webtop sh -c "cd /usr/src/ui && yarn install --immutable && yarn build"
 
 # Add imageroot directory to the container image
 buildah add "${container}" imageroot /imageroot
