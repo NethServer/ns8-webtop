@@ -77,6 +77,9 @@ container=$(buildah from docker.io/library/tomcat:11.0.27-jre25)
 # image-wide so it reaches every JVM started from this image (Tomcat, pecbridge,
 # helper java calls). Remove once the base image ships a Java newer than 25.0.5.
 buildah config --env JAVA_TOOL_OPTIONS=-XX:-UseBASE64Intrinsics ${container}
+# The JRE 21+ images no longer ship curl: the z-push-admin wrapper behind the
+# Devices panel needs it to reach zfaker
+buildah run ${container} sh -c "apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*"
 buildah add ${container} ${webapp_tmp_dir}/webtop /usr/local/tomcat/webapps/webtop/
 buildah add ${container} ${PWD}/webtop5-build/context.xml /usr/local/tomcat/webapps/webtop/META-INF/context.xml
 buildah add ${container} ${PWD}/webtop5-build/webtop-login/ /usr/local/tomcat/webapps/webtop/WEB-INF/classes/
